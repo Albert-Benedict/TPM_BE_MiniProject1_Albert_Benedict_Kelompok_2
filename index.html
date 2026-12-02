@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SplitBill & Kas Patungan Acara</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <h1>💸 SplitBill & Kas Patungan</h1>
+      <p>Pencatatan Pengeluaran Bersama & Simulasi Pembagian Patungan Acara</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Kas & Patungan -->
+    <section class="summary-bar">
+      <div class="summary-card">
+        <span class="summary-label">Total Pengeluaran Kas</span>
+        <strong id="total-expense">Rp0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Jumlah Item</span>
+        <strong id="total-items">0</strong>
+      </div>
+      <div class="summary-card split-box">
+        <label for="member-count" class="summary-label">Jumlah Peserta Patungan</label>
+        <div class="split-inputs">
+          <input type="number" id="member-count" min="1" value="4">
+          <span class="split-result">Per orang: <strong id="per-person">Rp0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <!-- Form Input -->
+      <section class="card">
+        <h2 id="form-title">Catat Pengeluaran Baru</h2>
+        <form id="expense-form" novalidate>
+          <input type="hidden" id="expense-id">
+
+          <div class="form-group">
+            <label for="expense-title">Nama Pengeluaran *</label>
+            <input type="text" id="expense-title" placeholder="Contoh: Sewa Ruang Rapat & Proyektor" required>
+            <small class="error-msg" id="error-title"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-category">Kategori *</label>
+            <select id="expense-category" required>
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Konsumsi">Konsumsi</option>
+              <option value="Sewa Tempat">Sewa Tempat</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Perlengkapan">Perlengkapan</option>
+            </select>
+            <small class="error-msg" id="error-category"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-amount">Nominal (Rp) *</label>
+            <input type="number" id="expense-amount" min="100" step="100" placeholder="Contoh: 150000" required>
+            <small class="error-msg" id="error-amount"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-pic">Email Penanggung Jawab *</label>
+            <input type="email" id="expense-pic" placeholder="bendahara@acara.org" required>
+            <small class="error-msg" id="error-pic"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">Simpan Pengeluaran</button>
+            <button type="button" id="btn-cancel" class="btn btn-secondary hidden">Batal Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar Pengeluaran -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Daftar Kas Acara</h2>
+          <input type="text" id="search-input" placeholder="Cari pengeluaran atau kategori...">
+        </div>
+
+        <div id="status-banner" class="status-banner hidden">Memproses data...</div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Pengeluaran</th>
+                <th>Kategori</th>
+                <th>Nominal</th>
+                <th>Penanggung Jawab</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="expense-list"></tbody>
+          </table>
+        </div>
+        <p id="empty-state" class="empty-state">Belum ada pengeluaran kas yang dicatat.</p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

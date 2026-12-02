@@ -1,0 +1,11 @@
+{
+  "name": "splitbill-kas-patungan",
+  "version": "1.0.0",
+  "description": "Mini Project 1 Back End - Prototype SplitBill & Kas Patungan Acara",
+  "type": "module",
+  "scripts": {
+    "start": "npx live-server"
+  },
+  "author": "[Nama Anda]",
+  "license": "ISC"
+}
